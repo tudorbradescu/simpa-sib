@@ -85,9 +85,9 @@
           ${navLinks}
         </nav>
         <div class="header__cta">
-          <a href="tel:0744000000" class="header__phone" aria-label="Sun\u0103 acum">
+          <a href="tel:+40723323933" class="header__phone" aria-label="Sun\u0103 acum">
             ${icons.phone}
-            <span>0744 XXX XXX</span>
+            <span>0723 323 933</span>
           </a>
         </div>
         <button class="hamburger" id="hamburgerBtn" aria-label="Meniu" aria-expanded="false">
@@ -144,7 +144,7 @@
               <h4 class="footer__heading">Contact</h4>
               <div class="footer__contact-item">
                 ${icons.phone}
-                <span>0744 XXX XXX</span>
+                <span>0723 323 933</span>
               </div>
               <div class="footer__contact-item">
                 ${icons.mail}
@@ -724,7 +724,7 @@
           <hr>
           ${resultPanel.querySelector('.result-breakdown') ? resultPanel.querySelector('.result-breakdown').innerHTML : ''}
           <div class="note">Pre\u021Bul exact se stabile\u0219te dup\u0103 vizita tehnic\u0103 gratuit\u0103. Acest document este doar o estimare orientativ\u0103.</div>
-          <p style="margin-top:32px; font-size: 13px; color: #999;">\u00a9 ${new Date().getFullYear()} Simpa SIB | contact@simpasib.ro | 0744 XXX XXX</p>
+          <p style="margin-top:32px; font-size: 13px; color: #999;">\u00a9 ${new Date().getFullYear()} Simpa SIB | contact@simpasib.ro | 0723 323 933</p>
         </body></html>`);
         printWin.document.close();
         printWin.print();
