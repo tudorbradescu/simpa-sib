@@ -785,8 +785,72 @@
     images.forEach(img => observer.observe(img));
   }
 
+  /* ---------- Preloader ---------- */
+  function initPreloader() {
+    // Inject preloader HTML
+    var preloaderHTML = '<div class="preloader" id="preloader">'
+      + '<div class="preloader__flame">'
+      + '  <div class="preloader__flame-outer"></div>'
+      + '  <div class="preloader__flame-core"></div>'
+      + '  <div class="preloader__flame-glow"></div>'
+      + '  <div class="preloader__pipes">'
+      + '    <div class="preloader__pipe preloader__pipe--left"></div>'
+      + '    <div class="preloader__pipe preloader__pipe--right"></div>'
+      + '    <div class="preloader__pipe preloader__pipe--bottom"></div>'
+      + '  </div>'
+      + '</div>'
+      + '<div class="preloader__logo">'
+      + '  <span>S</span><span>I</span><span>M</span><span>P</span><span>A</span>'
+      + '  <span>&nbsp;</span>'
+      + '  <span class="accent">S</span><span class="accent">I</span><span class="accent">B</span>'
+      + '</div>'
+      + '<div class="preloader__line"></div>'
+      + '<div class="preloader__sub">Instalații &bull; Sibiu, România</div>'
+      + '</div>';
+
+    document.body.insertAdjacentHTML('afterbegin', preloaderHTML);
+
+    // Hide preloader after animations complete
+    var preloader = document.getElementById('preloader');
+    setTimeout(function() {
+      preloader.classList.add('hidden');
+      // Remove from DOM after transition
+      setTimeout(function() {
+        preloader.remove();
+      }, 600);
+    }, 2800);
+  }
+
+  /* ---------- Favicon ---------- */
+  function initFavicon() {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+      + '<rect width="64" height="64" rx="12" fill="#0A1628"/>'
+      + '<g transform="translate(32,38)">'
+      + '  <ellipse cx="0" cy="8" rx="12" ry="4" fill="rgba(232,114,12,0.3)"/>'
+      + '  <path d="M0-22c0 0-14 12-14 22s6 12 14 12 14-2 14-12S0-22 0-22z" fill="url(#fg)"/>'
+      + '  <path d="M0-10c0 0-7 6-7 12s3 7 7 7 7-1 7-7S0-10 0-10z" fill="#ffcc33" opacity="0.9"/>'
+      + '  <defs><linearGradient id="fg" x1="0" y1="-22" x2="0" y2="12" gradientUnits="userSpaceOnUse">'
+      + '    <stop offset="0%" stop-color="#ffcc33"/>'
+      + '    <stop offset="50%" stop-color="#ff9a3c"/>'
+      + '    <stop offset="100%" stop-color="#E8720C"/>'
+      + '  </linearGradient></defs>'
+      + '</g>'
+      + '</svg>';
+
+    var link = document.querySelector('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.type = 'image/svg+xml';
+    link.href = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
   /* ---------- Init All ---------- */
   function init() {
+    initPreloader();
+    initFavicon();
     injectComponents();
     initHeaderScroll();
     initMobileMenu();
